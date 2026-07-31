@@ -44,7 +44,9 @@ export default function Testimonials() {
                 ))}
               </div>
 
-              <p className="text-gray-600 leading-7">"{item.review}"</p>
+              <p className="text-gray-600 leading-7">
+  &ldquo;{item.review}&rdquo;
+</p>
 
               <h3 className="mt-6 font-bold text-lg">{item.name}</h3>
             </div>
