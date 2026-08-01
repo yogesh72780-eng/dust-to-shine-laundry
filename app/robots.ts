@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
     },
 
-    sitemap: 'https://thelaundrysolutionz.com/sitemap.xml',
+    sitemap: 'https://www.thelaundrysolutionz.com/sitemap.xml',
   };
 }

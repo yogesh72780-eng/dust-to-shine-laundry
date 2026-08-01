@@ -8,7 +8,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://thelaundrysolutionz.com'),
+  metadataBase: new URL('https://www.thelaundrysolutionz.com'),
 
   title: {
     default:
@@ -60,14 +60,14 @@ export const metadata: Metadata = {
   },
 
   alternates: {
-    canonical: 'https://thelaundrysolutionz.com',
+    canonical: 'https://www.thelaundrysolutionz.com',
   },
 
   openGraph: {
     title: 'Dust To Shine Laundry & Drycleaners | Jaipur',
     description:
       'Professional laundry, dry cleaning and specialty cleaning services with doorstep pickup and delivery in Jaipur.',
-    url: 'https://thelaundrysolutionz.com',
+    url: 'https://www.thelaundrysolutionz.com',
     siteName: 'Dust To Shine Laundry & Drycleaners',
     locale: 'en_IN',
     type: 'website',
@@ -96,9 +96,9 @@ const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'DryCleaningOrLaundry',
   name: 'Dust To Shine Laundry & Drycleaners',
-  url: 'https://thelaundrysolutionz.com',
-  logo: 'https://thelaundrysolutionz.com/logo.png',
-  image: 'https://thelaundrysolutionz.com/logo.png',
+  url: 'https://www.thelaundrysolutionz.com',
+  logo: 'https://www.thelaundrysolutionz.com/logo.png',
+  image: 'https://www.thelaundrysolutionz.com/logo.png',
 
   telephone: '+91-8114466328',
 
