@@ -1,33 +1,48 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { useState } from 'react';
+import { ChevronDown, HelpCircle, MessageCircle } from 'lucide-react';
 
 const faqs = [
   {
-    question: "Laundry pickup kaise book karein?",
+    question: 'How can I book a laundry pickup?',
     answer:
-      "Aap Call Now ya WhatsApp button par click karke apna naam, address aur service bhej sakte hain.",
+      'You can book directly through our Book a Pickup form or WhatsApp. Select your service, pickup date and time, enter your address and send the request.',
   },
   {
-    question: "Pickup aur delivery free hai?",
+    question: 'Do you provide doorstep pickup and delivery?',
     answer:
-      "Selected areas aur minimum order ke liye doorstep pickup aur delivery available hai. Exact details call ya WhatsApp par confirm karein.",
+      'Yes, doorstep pickup and delivery is available in our service areas in Jaipur. Availability may depend on your location and order requirements.',
   },
   {
-    question: "Kapde kitne din me deliver hote hain?",
+    question: 'How long does laundry take?',
     answer:
-      "Normal laundry generally 2–3 din me deliver hoti hai. Urgent service availability ke hisaab se confirm ki ja sakti hai.",
+      'Regular laundry generally takes around 2–3 days. Express service may also be available depending on the service and workload.',
   },
   {
-    question: "Kya shoes aur blankets bhi clean hote hain?",
+    question: 'What laundry and cleaning services do you provide?',
     answer:
-      "Haan, hum shoes, blankets, quilts, carpets, sofas aur delicate garments ki professional cleaning karte hain.",
+      'We provide Wash & Fold, Wash & Iron, Dry Cleaning, Shoe Cleaning, Sofa Cleaning, Carpet Cleaning, Blanket Cleaning, Curtain Cleaning and Car Interior Cleaning.',
   },
   {
-    question: "Payment kaise kar sakte hain?",
+    question: 'Do you clean delicate and premium clothes?',
     answer:
-      "Aap cash ya available digital payment methods se payment kar sakte hain.",
+      'Yes. We provide professional care for sarees, suits, lehengas and other delicate garments. Cleaning methods are selected according to the fabric and garment.',
+  },
+  {
+    question: 'Do you provide laundry services for businesses?',
+    answer:
+      'Yes. We offer customized laundry solutions for hotels, restaurants, salons and corporate requirements. You can request a quote through WhatsApp.',
+  },
+  {
+    question: 'What payment methods are available?',
+    answer:
+      'You can pay using available cash or digital payment options. Payment details can be confirmed while placing your order.',
+  },
+  {
+    question: 'How much does laundry service cost?',
+    answer:
+      'Wash & Fold starts at ₹55/kg and Wash & Iron at ₹75/kg. Dry cleaning and specialty cleaning prices depend on the item, fabric, size and cleaning requirement.',
   },
 ];
 
@@ -35,46 +50,67 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-white px-6 py-20">
+    <section id="faq" className="bg-slate-50 px-6 py-24">
       <div className="mx-auto max-w-4xl">
-        <div className="text-center">
-          <p className="font-semibold uppercase tracking-widest text-sky-600">
-            Frequently Asked Questions
-          </p>
 
-          <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-5xl">
-            Common Questions
+        {/* Heading */}
+        <div className="text-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-blue-600">
+            <HelpCircle size={15} />
+            Frequently Asked Questions
+          </span>
+
+          <h2 className="mt-5 text-3xl font-extrabold text-slate-950 sm:text-4xl md:text-5xl">
+            Got Questions?
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-slate-600">
-            Laundry booking aur delivery se jude common questions ke answers.
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-slate-600">
+            Everything you need to know about our laundry, dry cleaning,
+            pickup and delivery services.
           </p>
         </div>
 
-        <div className="mt-12 space-y-4">
+        {/* FAQ */}
+        <div className="mt-14 space-y-4">
           {faqs.map((item, index) => {
             const isOpen = openIndex === index;
 
             return (
               <div
                 key={item.question}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                className={`overflow-hidden rounded-2xl border bg-white transition duration-300 ${
+                  isOpen
+                    ? 'border-blue-200 shadow-md'
+                    : 'border-slate-200 shadow-sm'
+                }`}
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex w-full items-center justify-between gap-5 px-6 py-5 text-left"
                 >
-                  <span className="font-semibold text-slate-900">
+                  <span
+                    className={`font-bold ${
+                      isOpen ? 'text-blue-700' : 'text-slate-900'
+                    }`}
+                  >
                     {item.question}
                   </span>
 
-                  <ChevronDown
-                    size={22}
-                    className={`shrink-0 text-sky-600 transition ${
-                      isOpen ? "rotate-180" : ""
+                  <div
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition ${
+                      isOpen
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-blue-50 text-blue-600'
                     }`}
-                  />
+                  >
+                    <ChevronDown
+                      size={19}
+                      className={`transition duration-300 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </div>
                 </button>
 
                 {isOpen && (
@@ -85,6 +121,27 @@ export default function FAQ() {
               </div>
             );
           })}
+        </div>
+
+        {/* WhatsApp Help */}
+        <div className="mt-10 rounded-3xl bg-blue-600 p-7 text-center text-white sm:p-8">
+          <h3 className="text-xl font-bold">
+            Still have a question?
+          </h3>
+
+          <p className="mt-2 text-blue-100">
+            Chat with us directly on WhatsApp and we&apos;ll help you.
+          </p>
+
+          <a
+            href="https://wa.me/918114466328?text=Hello%20Dust%20To%20Shine%20Laundry,%20I%20have%20a%20question."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-blue-700 transition hover:-translate-y-1"
+          >
+            <MessageCircle size={19} />
+            Ask on WhatsApp
+          </a>
         </div>
       </div>
     </section>

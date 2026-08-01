@@ -1,127 +1,149 @@
 'use client';
 
-import { MapPin, Phone, MessageCircle, Clock } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  MessageCircle,
+  Clock,
+  ArrowRight,
+} from 'lucide-react';
 
 export default function Contact() {
   return (
-    <>
-      <section id="contact" className="bg-white px-6 py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div>
-              <p className="font-semibold uppercase tracking-widest text-sky-600">
-                Contact Us
-              </p>
+    <section id="contact" className="bg-white px-6 py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
 
-              <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-5xl">
-                Schedule Your Laundry Pickup
-              </h2>
+          {/* Left Side */}
+          <div>
+            <span className="inline-flex rounded-full bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-blue-600">
+              Contact Us
+            </span>
 
-              <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600">
-                Call or WhatsApp us to book laundry, dry cleaning, sofa,
-                blanket, carpet, shoes and car cleaning services.
-              </p>
+            <h2 className="mt-5 text-3xl font-extrabold text-slate-950 sm:text-4xl md:text-5xl">
+              We&apos;re Ready to Help
+            </h2>
 
-              <div className="mt-9 space-y-5">
-                <div className="flex items-start gap-4">
-                  <div className="rounded-xl bg-sky-100 p-3 text-sky-600">
-                    <Phone size={24} />
-                  </div>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600">
+              Need laundry, dry cleaning or professional cleaning services?
+              Call, WhatsApp or book a doorstep pickup today.
+            </p>
 
-                  <div>
-                    <p className="font-semibold text-slate-900">Phone Number</p>
-                    <a
-                      href="tel:8114466328"
-                      className="text-slate-600 hover:text-sky-600"
-                    >
-                      +91 81144 66328
-                    </a>
-                  </div>
+            <div className="mt-10 space-y-6">
+              {/* Phone */}
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                  <Phone size={22} />
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="rounded-xl bg-sky-100 p-3 text-sky-600">
-                    <MapPin size={24} />
-                  </div>
+                <div>
+                  <p className="font-bold text-slate-900">
+                    Call Us
+                  </p>
 
-                  <div>
-                    <p className="font-semibold text-slate-900">Our Address</p>
-                    <p className="text-slate-600">
-                      S1, Behind Poddar International College, Mansarovar,
-                      Jaipur – 302020
-                    </p>
-                  </div>
+                  <a
+                    href="tel:+918114466328"
+                    className="mt-1 inline-block text-slate-600 transition hover:text-blue-600"
+                  >
+                    +91 81144 66328
+                  </a>
+                </div>
+              </div>
+
+              {/* Address */}
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                  <MapPin size={22} />
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="rounded-xl bg-sky-100 p-3 text-sky-600">
-                    <Clock size={24} />
-                  </div>
+                <div>
+                  <p className="font-bold text-slate-900">
+                    Visit Us
+                  </p>
 
-                  <div>
-                    <p className="font-semibold text-slate-900">
-                      Opening Hours
-                    </p>
-                    <p className="text-slate-600">
-                      Monday to Sunday: 8:00 AM – 9:00 PM
-                    </p>
-                  </div>
+                  <p className="mt-1 max-w-md leading-7 text-slate-600">
+                    S1, Behind Poddar International College,
+                    Mansarovar, Jaipur – 302020
+                  </p>
+                </div>
+              </div>
+
+              {/* Timing */}
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                  <Clock size={22} />
+                </div>
+
+                <div>
+                  <p className="font-bold text-slate-900">
+                    Opening Hours
+                  </p>
+
+                  <p className="mt-1 text-slate-600">
+                    Monday – Sunday
+                  </p>
+
+                  <p className="text-slate-600">
+                    8:00 AM – 9:00 PM
+                  </p>
                 </div>
               </div>
             </div>
+          </div>
 
-            <div className="rounded-[2rem] bg-sky-600 p-8 text-white shadow-2xl md:p-12">
-              <h3 className="text-3xl font-bold">Book a Pickup Today</h3>
+          {/* Right Card */}
+          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-8 text-white shadow-2xl sm:p-10 lg:p-12">
+            <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
 
-              <p className="mt-4 leading-7 text-sky-50">
-                Get clean, fresh and professionally finished clothes delivered
-                directly to your doorstep.
+            <div className="relative">
+              <span className="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-yellow-300">
+                Doorstep Service
+              </span>
+
+              <h3 className="mt-6 text-3xl font-extrabold sm:text-4xl">
+                Schedule Your Pickup Today
+              </h3>
+
+              <p className="mt-4 leading-7 text-blue-50">
+                Fresh, clean and professionally finished clothes delivered
+                conveniently to your doorstep.
               </p>
 
               <div className="mt-8 space-y-4">
                 <a
-                  href="tel:8114466328"
-                  className="flex items-center justify-center gap-3 rounded-xl bg-yellow-400 px-6 py-4 font-bold text-black transition hover:scale-105"
+                  href="#booking"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-yellow-400 px-6 py-4 font-bold text-slate-950 transition hover:-translate-y-1 hover:bg-yellow-300"
                 >
-                  <Phone size={22} />
-                  Call Now
+                  Book a Pickup
+                  <ArrowRight size={19} />
                 </a>
 
                 <a
                   href="https://wa.me/918114466328?text=Hello%20Dust%20To%20Shine%20Laundry,%20I%20want%20to%20book%20a%20pickup."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-3 rounded-xl bg-green-500 px-6 py-4 font-bold text-white transition hover:scale-105"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-green-500 px-6 py-4 font-bold text-white transition hover:-translate-y-1 hover:bg-green-600"
                 >
-                  <MessageCircle size={22} />
-                  Book on WhatsApp
+                  <MessageCircle size={20} />
+                  WhatsApp Us
+                </a>
+
+                <a
+                  href="tel:+918114466328"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-4 font-bold text-white transition hover:bg-white hover:text-blue-700"
+                >
+                  <Phone size={20} />
+                  Call Now
                 </a>
               </div>
 
-              <p className="mt-8 text-center text-sm text-sky-100">
+              <p className="mt-7 text-center text-sm text-blue-100">
                 Dust To Shine Laundry & Drycleaners
               </p>
             </div>
           </div>
         </div>
-      </section>
-
-      <footer className="bg-slate-950 px-6 py-10 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 text-center md:flex-row md:text-left">
-          <div>
-            <h2 className="text-xl font-bold text-sky-400">
-              Dust To Shine Laundry
-            </h2>
-            <p className="mt-1 text-sm text-slate-400">
-              Laundry & Drycleaners, Mansarovar, Jaipur
-            </p>
-          </div>
-
-          <p className="text-sm text-slate-400">
-            © 2026 Dust To Shine Laundry. All rights reserved.
-          </p>
-        </div>
-      </footer>
-    </>
+      </div>
+    </section>
   );
 }

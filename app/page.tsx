@@ -1,3 +1,7 @@
+import About from '@/components/About';
+import BookingForm from '@/components/BookingForm';
+import SpecialPrograms from '@/components/SpecialPrograms';
+import HowItWorks from '@/components/HowItWorks';
 import MapSection from '@/components/MapSection';
 import FAQ from '@/components/FAQ';
 import StudentPlans from '@/components/StudentPlans';
@@ -19,11 +23,15 @@ export default function Home() {
 
       <main className="min-h-screen bg-white">
         <Hero />
+        <About />
         <Stats />
         <Services />
+        <HowItWorks />
         <Process />
+        <SpecialPrograms />
         <Pricing />
         <StudentPlans />
+        <BookingForm />
         <Testimonials />
         <FAQ />
         <MapSection />
