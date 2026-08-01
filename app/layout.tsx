@@ -92,6 +92,122 @@ export const metadata: Metadata = {
   category: 'Laundry and Dry Cleaning',
 };
 
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DryCleaningOrLaundry',
+  name: 'Dust To Shine Laundry & Drycleaners',
+  url: 'https://thelaundrysolutionz.com',
+  logo: 'https://thelaundrysolutionz.com/logo.png',
+  image: 'https://thelaundrysolutionz.com/logo.png',
+
+  telephone: '+91-8114466328',
+
+  email: 'dusttoshinelaundrydrycleaners@gmail.com',
+
+  priceRange: '₹₹',
+
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'S1, Behind Poddar International College, Mansarovar',
+    addressLocality: 'Jaipur',
+    addressRegion: 'Rajasthan',
+    postalCode: '302020',
+    addressCountry: 'IN',
+  },
+
+  areaServed: {
+    '@type': 'City',
+    name: 'Jaipur',
+  },
+
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '08:00',
+      closes: '21:00',
+    },
+  ],
+
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Laundry and Cleaning Services',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Wash & Fold',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Wash & Iron',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Dry Cleaning',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Shoe Cleaning',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Sofa Cleaning',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Carpet Cleaning',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Blanket Cleaning',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Curtain Cleaning',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Car Interior Cleaning',
+        },
+      },
+    ],
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -99,7 +215,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-IN">
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        {children}
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema),
+          }}
+        />
+      </body>
     </html>
   );
 }
